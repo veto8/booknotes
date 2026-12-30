@@ -1,0 +1,53 @@
+name: Booknotes
+options:
+  bundleIdPrefix: com.myridia
+  deploymentTarget:
+    iOS: "17.5"
+packages:
+  IrohLib:
+    url: https://github.com/n0-computer/iroh-ffi
+    exactVersion: 2.0.0
+targets:
+  Booknotes:
+    type: application
+    platform: iOS
+    sources:
+      - path: Booknotes
+        excludes:
+          - reader
+      - path: Booknotes/reader
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: IrohLib
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.myridia.booknotes
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Booknotes/Info.plist
+      properties:
+        CFBundleDisplayName: Booknotes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        LSSupportsOpeningDocumentsInPlace: false
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Booknotes scans the QR code of a friend with the camera.
+        NSLocalNetworkUsageDescription: Booknotes sends shared books directly to friends in the same network.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.myridia.booknotes.invite
+            CFBundleURLSchemes: [booknotes]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Book
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.idpf.epub-container]
