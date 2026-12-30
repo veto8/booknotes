@@ -65,7 +65,7 @@ struct SettingsPanel<Extra: View>: View {
     var onStyleChange: () -> Void = {}
     var onClose: () -> Void
     @ViewBuilder var extra: Extra
-    @State private var page: InfoPage?
+    @State private var page: InfoPage? = nil
 
     var body: some View {
         ScrollView {

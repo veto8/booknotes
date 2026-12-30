@@ -75,7 +75,7 @@ struct NotesView: View {
     @State private var search = ""
     @State private var editMode = EditMode.inactive
     @State private var selected: Set<String> = []
-    @State private var editing: SavedNote?
+    @State private var editing: SavedNote? = nil
     @State private var confirmDelete = false
 
     private var visible: [SavedNote] {

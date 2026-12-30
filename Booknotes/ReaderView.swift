@@ -15,7 +15,7 @@ struct ReaderView: View {
     var onLibrary: () -> Void
     var onAllNotes: () -> Void
     var onBack: (() -> Void)?
-    @State private var reader: ReaderController?
+    @State private var reader: ReaderController? = nil
 
     var body: some View {
         ZStack {

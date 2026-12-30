@@ -62,7 +62,7 @@ private struct LibraryView: View {
     @State private var leftOpen = false
     @State private var rightOpen = false
     @State private var importing = false
-    @State private var bookToDelete: Book?
+    @State private var bookToDelete: Book? = nil
 
     private var query: String { search.trimmingCharacters(in: .whitespaces) }
     private var books: [Book] {

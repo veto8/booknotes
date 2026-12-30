@@ -199,11 +199,10 @@ final class ReaderController: NSObject, WKNavigationDelegate {
     }
 
     func webView(
-        _ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
-        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
-    ) {
+        _ webView: WKWebView, decidePolicyFor action: WKNavigationAction
+    ) async -> WKNavigationActionPolicy {
         let own = action.request.url?.scheme == PageFiles.scheme
-        decisionHandler(action.targetFrame?.isMainFrame == false || own ? .allow : .cancel)
+        return action.targetFrame?.isMainFrame == false || own ? .allow : .cancel
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {

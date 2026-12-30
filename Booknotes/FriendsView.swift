@@ -101,7 +101,7 @@ struct FriendLibraryView: View {
 
 struct ShareLibraryView: View {
     var model: LibraryModel
-    @State private var link: String?
+    @State private var link: String? = nil
 
     private var name: String { model.settings.shareName.trimmingCharacters(in: .whitespaces) }
     private var allShared: Bool {
